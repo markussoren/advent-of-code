@@ -1,0 +1,5 @@
+# Compiled Java files
+*.class
+
+# Advent of Code personal inputs
+input.txt
