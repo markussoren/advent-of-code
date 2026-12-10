@@ -14,10 +14,7 @@ public class Main {
     public static void main(String[] args) throws FileNotFoundException {
         Map<Integer, Integer> ids = new HashMap<>();
 
-        
-        System.out.println(System.getProperty("user.dir"));
-
-        File file = new File("test.txt");
+        File file = new File("input.txt");
 
         Scanner scanner = new Scanner(file);
 
@@ -32,18 +29,26 @@ public class Main {
 
         List<Map.Entry<Integer, Integer>> result = ids.entrySet()
             .stream()
-            .sorted(Map.Entry.comparingByValue())
+            //.sorted(Collections.reverseOrder(Map.Entry.comparingByValue()))   // sorts the map by values (descending order)
+            .sorted(Map.Entry.comparingByValue())                               // sorts the map by values (ascending order)
+            .limit(3)
             .collect(Collectors.toList());
 
-        Collections.reverse(result);
+        //Collections.reverse(result);
 
         //System.out.println(ids);
 
+        int product = 1;
+
         for (int i = 0; i < 3; i++) {
-            System.out.println(result.get(i).getKey());
+            int n = result.get(i).getKey();
+            product = product * n;
+            System.out.println(n);
         }
 
-        //System.out.println(result);
+        System.out.println(product);
+
+        System.out.println(result);
     }
 
 }
