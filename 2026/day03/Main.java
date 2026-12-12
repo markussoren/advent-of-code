@@ -7,7 +7,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws FileNotFoundException {
 
-        File file = new File("test.txt");
+        File file = new File("input.txt");
 
         Scanner scanner = new Scanner(file);
 
@@ -30,8 +30,10 @@ public class Main {
             }
         }
 
-        Solver solver = new Solver(forest);
+        Solver1 solver = new Solver1(forest);
+        Solver2 solver2 = new Solver2(forest);
         
-        solver.solve();
+        //solver.solve();
+        solver2.solve();
     }
 }
