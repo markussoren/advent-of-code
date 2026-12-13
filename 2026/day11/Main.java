@@ -22,8 +22,17 @@ public class Main {
 
         scanner.close();
 
-        System.out.println(instructions);
+        //System.out.println(instructions);
+
+        int x = instructions.get(0).indexOf("if");
+        //System.out.println(x);
+
+        String[] str = instructions.get(0).split(" ");
+        // for (String s : str) {
+        //     System.out.println(s);
+        // }
 
         Solver1 solver1 = new Solver1(instructions);
+        solver1.solve();
     }
 }
