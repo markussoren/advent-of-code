@@ -1,3 +1,5 @@
+package day03;
+
 import java.io.FileNotFoundException;
 
 public class Solver2 {
