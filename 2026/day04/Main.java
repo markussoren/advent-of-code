@@ -23,7 +23,9 @@ public class Main {
         scanner.close();
 
         Solver1 solver1 = new Solver1(barcodes);
+        Solver2 solver2 = new Solver2(barcodes);
 
-        solver1.solve();
+        //solver1.solve();
+        solver2.solve();
     }
 }
