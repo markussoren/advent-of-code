@@ -1,30 +1,24 @@
 package day07;
 
-public class Node implements Comparable<Node> {
+public class Node {
     public String name;
-    private Node left;
-    private Node right;
+    private String[] instruction;
+
+    private boolean found = false;
 
     private int x, y;
 
-    public Node(String name) {
+    public Node(String name, String[] instruction) {
         this.name = name;
+        this.instruction = instruction;
     }
 
-    public void setLeft(Node left) {
-        this.left = left;
+    public String[] getInstruction() {
+        return instruction;
     }
 
-    public void setRight(Node right) {
-        this.right = right;
-    }
-
-    public void setX(int x) {
-        this.x = x;
-    }
-
-    public void setY(int y) {
-        this.y = y;
+    public boolean isFound() {
+        return found;
     }
 
     public int getX() {
@@ -35,24 +29,15 @@ public class Node implements Comparable<Node> {
         return y;
     }
 
-    public Node getLeft() {
-        return left;
+    public void setFound() {
+        found = true;
     }
 
-    public Node getRight() {
-        return right;
+    public void setX(int x) {
+        this.x = x;
     }
 
-    public boolean onlyOneChild() {
-        return (left != null && right == null);
-    }
-
-    public boolean isLeaf() {
-        return (left == null && right == null);
-    }
-
-    @Override
-    public int compareTo(Node other) {
-        return name.compareTo(other.name);
+    public void setY(int y) {
+        this.y = y;
     }
 }
